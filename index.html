@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DM - Inicia sesión</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-container">
+    <img src="./assets/img/logo.png" alt="Logo Sistema de Citas" class="logo" />
+    <p class="title">Inicia sesión</p>
+    <p class="subtitle">Inicia sesión para continuar</p>
+
+    <form id="loginForm">
+      <div class="form-group password-input">
+        <label for="Correo">Correo electrónico</label>
+        <input type="email" id="Correo" placeholder="prueba@hotmail.com" required />
+      </div>
+
+      <div class="form-group password-input">
+        <label for="password">Clave</label>
+        <input type="password" id="password" placeholder="Número del 1 al 5" required />
+      </div>
+
+      <div class="divider"></div>
+
+      <button type="submit" class="button">
+        <p>Ingresar</p>
+      </button>
+    </form>
+
+    <div id="message" style="text-align:center; margin-top:10px;"></div>
+
+    <div class="divider"></div>
+    <a href="./pages/forgotPassword/index.html">¿Olvidaste tu contraseña?</a>
+    <div class="divider"></div>
+    <a href="./pages/registrer/index.html">Crea una cuenta</a>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('Correo');
+    const pwdInput = document.getElementById('password');
+    const msg = document.getElementById('message');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      msg.textContent = '';
+
+
+
+      const email = emailInput.value.trim().toLowerCase();
+      const password = pwdInput.value.trim();
+ 
+      const validEmail = 'prueba@hotmail.com';
+      const validPwd = '12345';
+
+      if (email !== validEmail) {
+         alert("❌ usuario o contraseña incorrecto")
+         return
+      }
+      if ( password !== validPwd){
+        alert("❌ usuario o contraseña incorrecto")
+        return
+      }
+
+   
+
+     alert("✅ Usuario logueado...")
+   
+    });
+  </script>
+</body>
+</html>
